@@ -287,7 +287,7 @@
                             <p class="mb-1 text-[10px] font-extrabold uppercase tracking-wide opacity-70" x-text="msg.role === 'user' ? 'Kamu' : 'AI Minang'"></p>
                             <p x-html="formatChat(msg.text)" class="whitespace-pre-line"></p>
                         </div>
-                        <img x-show="msg.role === 'user'" src="{{ asset('images/mascot-user.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#F3EFE8] object-cover">
+                        <img x-show="msg.role === 'user'" :src="mascotUserSrc()" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#F3EFE8] object-cover">
                     </div>
                 </template>
                 <div x-show="chatLoading" class="flex items-end gap-2 justify-start">
