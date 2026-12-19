@@ -1,32 +1,40 @@
-﻿<?php
+<?php
 
-use App\Http\Controllers\AboutController;
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\CulinaryController;
-use App\Http\Controllers\DesktopAppController;
-use App\Http\Controllers\DestinationController;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\DesktopController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Content routes (Orang 4)
-|--------------------------------------------------------------------------
-| Tiap halaman bisa dibuka langsung via URL, dan juga dimuat sebagai isi
-| window lewat ?partial=1 atau request AJAX (lihat ContentController).
-*/
+Route::get('/', [DesktopController::class, 'landing'])->name('landing');
+Route::get('/desktop', [DesktopController::class, 'index'])->name('desktop');
+Route::post('/contact', [DesktopController::class, 'storeContact'])->name('contact.store');
+Route::post('/chat', [ChatController::class, 'send'])->name('chat.send');
+Route::get('/search', [SearchController::class, 'search'])->name('search');
+Route::get('/youtube/search', [SearchController::class, 'youtube'])->name('youtube.search');
+Route::get('/browse', [SearchController::class, 'browse'])->name('browse');
 
-Route::get('/', HomeController::class)->name('home');
-Route::get('/about', AboutController::class)->name('about');
-
-Route::get('/destinations', [DestinationController::class, 'index'])->name('destinations.index');
-Route::get('/destinations/{destination:slug}', [DestinationController::class, 'show'])->name('destinations.show');
-
-Route::get('/culinary', [CulinaryController::class, 'index'])->name('culinary.index');
-Route::get('/culinary/{culinary:slug}', [CulinaryController::class, 'show'])->name('culinary.show');
-
-Route::get('/contact', [ContactController::class, 'show'])->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
-
-// Endpoint JSON untuk launcher & dock (Orang 3).
-Route::get('/api/apps', [DesktopAppController::class, 'index'])->name('api.apps');
+Route::get('/manifest.webmanifest', function () {
+    $host = request()->getHost();
+    $sub = explode('.', $host)[0] ?? '';
+    $name = 'ProtoDev Minangkabau';
+    $ignored = ['localhost', '127', '0', 'www'];
+    if ($sub !== '' && !in_array($sub, $ignored, true) && !filter_var($host, FILTER_VALIDATE_IP)) {
+        $label = trim(str_replace(['-', '_'], ' ', $sub));
+        if ($label !== '') $name = mb_convert_case($label, MB_CASE_TITLE, 'UTF-8');
+    }
+    return response()->json([
+        'name' => $name,
+        'short_name' => $name,
+        'description' => 'Web pembelajaran budaya Minangkabau interaktif.',
+        'start_url' => '/',
+        'scope' => '/',
+        'display' => 'standalone',
+        'background_color' => '#2A2940',
+        'theme_color' => '#2A2940',
+        'icons' => [
+            ['src' => '/icons/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any maskable'],
+            ['src' => '/icons/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable'],
+            ['src' => '/icons/app-icon.svg', 'sizes' => 'any', 'type' => 'image/svg+xml', 'purpose' => 'any'],
+        ],
+    ])->header('Content-Type', 'application/manifest+json');
+});

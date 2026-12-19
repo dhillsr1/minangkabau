@@ -1,4 +1,4 @@
-﻿<div
+<div
     x-show="launcherOpen"
     x-transition:enter="transition ease-out duration-180"
     x-transition:enter-start="opacity-0"
@@ -9,15 +9,6 @@
     class="fixed inset-0 z-[120] flex items-end justify-center px-4 py-6 sm:items-center"
     style="background: rgba(20,19,32,0.42); backdrop-filter: blur(8px);"
     @click.self="launcherOpen = false; drawerOpen = false"
-    data-launcher-root
-    :data-open="launcherOpen ? 'true' : 'false'"
-    x-init="
-        window.addEventListener('launcher:toggle', () => {
-            launcherOpen = !launcherOpen;
-            if (launcherOpen) { notifOpen = false; $nextTick(() => $refs.launcherInput?.focus()); }
-            else { launcherQuery = ''; }
-        });
-    "
 >
     <div
         x-show="launcherOpen"
@@ -66,13 +57,13 @@
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <p class="text-[11px] font-semibold text-white/75" x-text="weather.city"></p>
-                                    <p class="mt-1 text-4xl font-black leading-none" x-text="weather.temp !== null ? (weather.temp + 'Â°') : '--Â°'"></p>
+                                    <p class="mt-1 text-4xl font-black leading-none" x-text="weather.temp !== null ? (weather.temp + '°') : '--°'"></p>
                                 </div>
                                 <span class="icon text-[38px] text-[#FFD36E]" x-text="weatherIcon(weather.code)"></span>
                             </div>
                             <div>
                                 <p class="text-sm font-extrabold" x-text="weather.label"></p>
-                                <p class="mt-1 text-[11px] font-semibold text-white/70">Ranah Minang â€¢ Sumatera Barat</p>
+                                <p class="mt-1 text-[11px] font-semibold text-white/70">Ranah Minang • Sumatera Barat</p>
                             </div>
                         </div>
 
@@ -139,7 +130,7 @@
                     <div class="px-4 pb-2">
                         <div class="flex items-center gap-2 rounded-[16px] border border-white/10 bg-white/10 px-3 py-2.5">
                             <span class="icon text-[18px] text-white/60">search</span>
-                            <input x-ref="launcherInput" x-model="launcherQuery" type="text" placeholder="Cari aplikasi / materi..." class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-white outline-none placeholder:text-white/35">
+                            <input x-model="launcherQuery" type="text" placeholder="Cari aplikasi / materi..." class="min-w-0 flex-1 bg-transparent text-sm font-semibold text-white outline-none placeholder:text-white/35">
                         </div>
                     </div>
 
@@ -195,7 +186,7 @@
                                     <span class="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] text-[11px] font-extrabold text-[#232235]" style="background:linear-gradient(135deg,var(--c-accent-a),var(--c-accent-b))" x-text="idx+1"></span>
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate text-sm font-bold text-white/92" x-text="k.nama"></p>
-                                        <p class="truncate text-[10px] font-semibold text-white/45" x-text="(k.subkategori||[]).length + ' submateri â€¢ buka menu materi'"></p>
+                                        <p class="truncate text-[10px] font-semibold text-white/45" x-text="(k.subkategori||[]).length + ' submateri • buka menu materi'"></p>
                                     </div>
                                     <span class="icon text-[18px] text-white/35">chevron_right</span>
                                 </button>
@@ -206,6 +197,6 @@
             </div>
         </div>
 
-        <p class="mt-3 text-center text-[11px] font-semibold text-white/75">Ctrl+K buka/tutup â€¢ geser atas untuk laci aplikasi</p>
+        <p class="mt-3 text-center text-[11px] font-semibold text-white/75">Ctrl+K buka/tutup • geser atas untuk laci aplikasi</p>
     </div>
 </div>
