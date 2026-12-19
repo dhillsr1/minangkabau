@@ -261,17 +261,25 @@
     <x-window id="chat" title="Chat AI Budaya Minang" icon="smart_toy" :workspace="1" :x="1080" :y="24" :width="430" :height="640">
         <div class="flex h-full min-h-[320px] flex-col">
             <div class="mb-3 flex items-center gap-3 rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
-                <img src="{{ asset('images/mascot-ai.svg') }}" alt="Maskot Asisten Budaya Minang" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
-                <div class="min-w-0">
+                <img :src="mascotAiSrc()" alt="Maskot Asisten Budaya Minang" class="h-12 w-12 shrink-0 rounded-[12px] border-2 border-[#555473] bg-[#FBF1DF] shadow-[0_2px_0_0_#555473] object-cover">
+                <div class="min-w-0 flex-1">
                     <p class="text-sm font-extrabold" style="color:var(--c-ink)">Asisten Budaya Minang</p>
                     <p class="text-[11px] font-semibold" style="color:var(--c-ink-sub)">Tanya tentang adat, pepatah, sejarah, kuliner Minangkabau.</p>
+                </div>
+                <div class="flex shrink-0 items-center gap-1">
+                    <button type="button" @click="setMascotGender('male')" class="keycap-btn grid h-8 w-8 place-items-center" :class="mascotGender === 'male' ? 'is-pressed' : ''" :style="mascotGender === 'male' ? 'background:var(--c-accent-a);color:#232235;' : ''" title="Maskot laki-laki" aria-label="Pilih maskot laki-laki">
+                        <span class="icon text-[16px]">man</span>
+                    </button>
+                    <button type="button" @click="setMascotGender('female')" class="keycap-btn grid h-8 w-8 place-items-center" :class="mascotGender === 'female' ? 'is-pressed' : ''" :style="mascotGender === 'female' ? 'background:var(--c-accent-a);color:#232235;' : ''" title="Maskot perempuan" aria-label="Pilih maskot perempuan">
+                        <span class="icon text-[16px]">woman</span>
+                    </button>
                 </div>
             </div>
 
             <div x-ref="chatLog" class="min-h-0 flex-1 space-y-3 overflow-auto rounded-[10px] border-2 border-[var(--c-divider)] p-3" style="background:var(--c-surface-hover)">
                 <template x-for="(msg, idx) in chatMessages" :key="idx">
                     <div class="flex items-end gap-2" :class="msg.role === 'user' ? 'justify-end' : 'justify-start'">
-                        <img x-show="msg.role !== 'user'" src="{{ asset('images/mascot-ai.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
+                        <img x-show="msg.role !== 'user'" :src="mascotAiSrc()" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
                         <div class="max-w-[78%] rounded-[12px] border-2 px-3 py-2 text-sm font-semibold leading-relaxed shadow-[0_2px_0_0_var(--c-shadow)]"
                              :style="msg.role === 'user'
                                 ? 'background: linear-gradient(135deg, var(--c-accent-a), var(--c-accent-b)); color:#232235; border-color:#555473;'
@@ -283,7 +291,7 @@
                     </div>
                 </template>
                 <div x-show="chatLoading" class="flex items-end gap-2 justify-start">
-                    <img src="{{ asset('images/mascot-ai.svg') }}" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
+                    <img :src="mascotAiSrc()" alt="" class="h-8 w-8 shrink-0 rounded-full border border-[#555473] bg-[#FBF1DF] object-cover">
                     <div class="rounded-[12px] border-2 border-[#555473] px-3 py-2 text-sm font-semibold shadow-[0_2px_0_0_var(--c-shadow)]" style="background:var(--c-surface);color:var(--c-ink-sub)">
                         AI sedang mengetik...
                     </div>

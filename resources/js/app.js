@@ -71,6 +71,9 @@ document.addEventListener('alpine:init', () => {
         mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=99.0%2C-1.5%2C101.5%2C0.6&layer=mapnik&marker=-0.94924%2C100.35427',
         mapLabel: 'Sumatera Barat (Padang & sekitarnya)',
 
+        // Mascot
+        mascotGender: localStorage.getItem('protodev-mascot-gender') || 'female',
+
         init() {
             this.applyTheme();
             this.applyWallpaper(this.currentWallpaper, false);
@@ -193,6 +196,21 @@ document.addEventListener('alpine:init', () => {
 
         themeLabel() {
             return { light: 'Light', dark: 'Dark', darker: 'Darker' }[this.themeMode] || 'Light';
+        },
+
+        setMascotGender(gender) {
+            this.mascotGender = gender === 'male' ? 'male' : 'female';
+            localStorage.setItem('protodev-mascot-gender', this.mascotGender);
+            const label = this.mascotGender === 'male' ? 'Laki-laki' : 'Perempuan';
+            Alpine.store('toast').show('Model maskot: ' + label, 'info');
+        },
+        mascotAiSrc() {
+            return this.mascotGender === 'male'
+                ? '/images/mascot-ai-male.svg'
+                : '/images/mascot-ai.svg';
+        },
+        mascotLabel() {
+            return this.mascotGender === 'male' ? 'Laki-laki' : 'Perempuan';
         },
 
         switchWorkspace(n) {
