@@ -13,6 +13,7 @@
  */
 
 export function registerWindowManager(Alpine) {
+  if (Alpine.store('wm')) return; // idempotent when auto + manual registration both happen
   const MOBILE_QUERY = '(max-width: 767px)';
   const CASCADE_OFFSET = 28;
   const CASCADE_START_X = 72;
