@@ -85,11 +85,11 @@
     x-on:transitionend="onTransitionEnd($event)"
     {{ $attributes->class([
         'wm-window fixed flex flex-col overflow-hidden select-none',
-        'rounded-[var(--radius-window,var(--radius-lg,12px))]',
-        'border border-[var(--window-border,var(--color-border,rgba(255,255,255,0.12)))]',
-        'bg-[var(--window-bg,var(--color-surface,rgba(20,20,24,0.82)))]',
+        'rounded-[var(--radius-window,var(--radius-lg))]',
+        'border border-[var(--window-border,var(--color-border,currentColor))]',
+        'bg-[var(--window-bg,var(--color-surface))]',
         'text-[var(--window-fg,var(--color-text,inherit))]',
-        'shadow-[var(--window-shadow,0_20px_60px_rgba(0,0,0,0.35))]',
+        'shadow-[var(--window-shadow)]',
         'backdrop-blur-[var(--window-blur,16px)]',
         'backdrop-saturate-[var(--window-saturate,120%)]',
         'transition-[box-shadow,border-color] duration-[var(--duration-normal,220ms)] ease-[var(--ease-standard,ease)]',
