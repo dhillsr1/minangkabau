@@ -235,9 +235,7 @@ document.addEventListener('alpine:init', () => {
             if (!w) return;
             w.open = true;
             w.minimized = false;
-            if (window.innerWidth < 1024) {
-                w.maximized = true;
-            }
+            w.maximized = true;
             this.activeWorkspace = w.workspace;
             this.focusWindow(id);
         },
