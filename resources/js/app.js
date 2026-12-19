@@ -206,8 +206,8 @@ document.addEventListener('alpine:init', () => {
         },
         mascotAiSrc() {
             return this.mascotGender === 'male'
-                ? '/images/mascot-ai-male.svg'
-                : '/images/mascot-ai.svg';
+                ? '/images/maskot-boy.png'
+                : '/images/maskot-girl.png';
         },
         mascotLabel() {
             return this.mascotGender === 'male' ? 'Laki-laki' : 'Perempuan';
