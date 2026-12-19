@@ -95,7 +95,7 @@
         'transition-[box-shadow,border-color] duration-[var(--duration-normal,220ms)] ease-[var(--ease-standard,ease)]',
     ]) }}
     :class="{
-        'wm-window--active ring-1 ring-[var(--window-active-border,var(--color-primary,rgba(255,255,255,0.22)))] shadow-[var(--window-shadow-active,var(--window-shadow,0_24px_80px_rgba(0,0,0,0.45)))]': isActive,
+        'wm-window--active ring-1 ring-[var(--window-active-border,var(--color-primary,var(--color-primary,currentColor)))] shadow-[var(--window-shadow-active,var(--window-shadow,0_24px_80px_var(--window-shadow,var(--color-shadow))))]': isActive,
         'wm-window--opening': win && win._opening,
         'wm-window--closing': win && win._closing,
         '!left-0 !top-0 !w-full !h-full !rounded-none !border-0': wm && wm.isMobile
@@ -103,7 +103,7 @@
 >
     {{-- Title bar --}}
     <div
-        class="wm-window__titlebar flex items-center justify-between gap-3 px-3 py-2 border-b border-[var(--window-titlebar-border,var(--window-border,var(--color-border,rgba(255,255,255,0.1))))] bg-[var(--window-titlebar-bg,var(--color-surface-elevated,rgba(255,255,255,0.04)))] cursor-default"
+        class="wm-window__titlebar flex items-center justify-between gap-3 px-3 py-2 border-b border-[var(--window-titlebar-border,var(--window-border,var(--color-border,currentColor)))] bg-[var(--window-titlebar-bg,var(--color-surface-elevated,var(--color-surface)))] cursor-default"
         :class="wm && wm.isMobile ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'"
         x-on:pointerdown.self="onDragStart($event)"
         x-on:dblclick="onMaximize()"
@@ -120,7 +120,7 @@
             {{-- Minimize --}}
             <button
                 type="button"
-                class="wm-window__btn wm-window__btn--minimize inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-control,var(--radius-md,8px))] text-[var(--window-control-fg,var(--color-text-muted,currentColor))] hover:bg-[var(--window-control-hover-bg,var(--color-surface-hover,rgba(255,255,255,0.08)))] hover:text-[var(--window-control-hover-fg,var(--color-text,currentColor))] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring,var(--color-primary,currentColor))] transition-[background-color,color,transform] duration-[var(--duration-fast,150ms)] ease-[var(--ease-standard,ease)] active:scale-95"
+                class="wm-window__btn wm-window__btn--minimize inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-control,var(--radius-md,8px))] text-[var(--window-control-fg,var(--color-text-muted,currentColor))] hover:bg-[var(--window-control-hover-bg,var(--color-surface-hover,var(--color-surface-hover,transparent)))] hover:text-[var(--window-control-hover-fg,var(--color-text,currentColor))] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring,var(--color-primary,currentColor))] transition-[background-color,color,transform] duration-[var(--duration-fast,150ms)] ease-[var(--ease-standard,ease)] active:scale-95"
                 x-on:click.stop="onMinimize()"
                 x-bind:title="(wm && wm.isMobile) ? 'Close' : 'Minimize'"
                 x-bind:aria-label="(wm && wm.isMobile) ? 'Close window' : 'Minimize window'"
@@ -133,7 +133,7 @@
             {{-- Maximize (desktop only, optional) --}}
             <button
                 type="button"
-                class="wm-window__btn wm-window__btn--maximize hidden md:inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-control,var(--radius-md,8px))] text-[var(--window-control-fg,var(--color-text-muted,currentColor))] hover:bg-[var(--window-control-hover-bg,var(--color-surface-hover,rgba(255,255,255,0.08)))] hover:text-[var(--window-control-hover-fg,var(--color-text,currentColor))] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring,var(--color-primary,currentColor))] transition-[background-color,color,transform] duration-[var(--duration-fast,150ms)] ease-[var(--ease-standard,ease)] active:scale-95"
+                class="wm-window__btn wm-window__btn--maximize hidden md:inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-control,var(--radius-md,8px))] text-[var(--window-control-fg,var(--color-text-muted,currentColor))] hover:bg-[var(--window-control-hover-bg,var(--color-surface-hover,var(--color-surface-hover,transparent)))] hover:text-[var(--window-control-hover-fg,var(--color-text,currentColor))] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring,var(--color-primary,currentColor))] transition-[background-color,color,transform] duration-[var(--duration-fast,150ms)] ease-[var(--ease-standard,ease)] active:scale-95"
                 x-show="wm && !wm.isMobile"
                 x-on:click.stop="onMaximize()"
                 title="Maximize"
@@ -147,7 +147,7 @@
             {{-- Close --}}
             <button
                 type="button"
-                class="wm-window__btn wm-window__btn--close inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-control,var(--radius-md,8px))] text-[var(--window-control-fg,var(--color-text-muted,currentColor))] hover:bg-[var(--window-close-hover-bg,var(--color-danger,rgba(255,90,90,0.2)))] hover:text-[var(--window-close-hover-fg,var(--color-danger-fg,currentColor))] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring,var(--color-primary,currentColor))] transition-[background-color,color,transform] duration-[var(--duration-fast,150ms)] ease-[var(--ease-standard,ease)] active:scale-95"
+                class="wm-window__btn wm-window__btn--close inline-flex items-center justify-center w-8 h-8 rounded-[var(--radius-control,var(--radius-md,8px))] text-[var(--window-control-fg,var(--color-text-muted,currentColor))] hover:bg-[var(--window-close-hover-bg,var(--color-danger,var(--color-surface-hover)))] hover:text-[var(--window-close-hover-fg,var(--color-danger-fg,currentColor))] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-ring,var(--color-primary,currentColor))] transition-[background-color,color,transform] duration-[var(--duration-fast,150ms)] ease-[var(--ease-standard,ease)] active:scale-95"
                 x-on:click.stop="onClose()"
                 title="Close"
                 aria-label="Close window"
@@ -192,3 +192,4 @@
         </svg>
     </div>
 </div>
+
