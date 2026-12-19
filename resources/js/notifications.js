@@ -1,14 +1,17 @@
 /**
- * Notifications store + global "notify" event listener (Orang 3).
+ * Notifications helper/store (Orang 3).
  *
  * Contract event:
  *   window.dispatchEvent(new CustomEvent('notify', {
  *     detail: { title, body, type: 'info'|'success'|'error', timeout }
  *   }))
  *
+ * This project already has Alpine.store('toast') in app.js.
+ * This module bridges the `notify` event to the existing toast store
+ * and also exposes Alpine.store('notifications') for contract compatibility.
+ *
  * Integration note (for Orang 1 / app.js owner, DO NOT apply here):
  *   import './notifications';
- * This module self-registers on `alpine:init` and also exposes registerNotifications(Alpine).
  */
 
 export function registerNotifications(Alpine) {
@@ -53,6 +56,8 @@ export function registerNotifications(Alpine) {
       this.history.unshift({ ...item, leaving: false, read: false });
       if (this.history.length > this.maxHistory) this.history.length = this.maxHistory;
 
+      // Note: project layout may also render $store.toast items.
+      // We keep notifications store as the contract source of truth for `notify` events.
       if (item.timeout > 0) {
         window.setTimeout(() => this.dismiss(item.id), item.timeout);
       }
@@ -63,27 +68,16 @@ export function registerNotifications(Alpine) {
       const item = this.items.find((n) => n.id === id);
       if (!item || item.leaving) return;
       item.leaving = true;
-      // Allow leave animation to play before removal.
       window.setTimeout(() => {
         this.items = this.items.filter((n) => n.id !== id);
       }, 220);
     },
 
-    clear() {
-      this.items = [];
-    },
-
-    clearHistory() {
-      this.history = [];
-    },
-
-    removeFromHistory(id) {
-      this.history = this.history.filter((n) => n.id !== id);
-    },
+    clear() { this.items = []; },
+    clearHistory() { this.history = []; },
   });
 }
 
-// Auto-register when Alpine is available (works when imported before/after Alpine.start()).
 document.addEventListener('alpine:init', () => {
   if (window.Alpine) registerNotifications(window.Alpine);
 });
